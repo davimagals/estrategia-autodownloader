@@ -1,0 +1,20 @@
+{
+    "manifest_version": 3,
+    "name": "Estratégia - Autodownloader",
+    "version": "1.0",
+    "description": "Download automático de cursos",
+
+    "content_scripts": [
+        {
+            "matches": [
+                "https://perfil.estrategia.com/*",
+                "https://www.estrategiaconcursos.com.br/app/dashboard/cursos/*"
+            ],
+            "js": [
+                "scripts/buttons/panel.js",
+                "scripts/navigation-observer.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
