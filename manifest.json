@@ -1,20 +1,42 @@
 {
-    "manifest_version": 3,
-    "name": "Estratégia - Autodownloader",
-    "version": "1.0",
-    "description": "Download automático de cursos",
-
-    "content_scripts": [
-        {
-            "matches": [
-                "https://perfil.estrategia.com/*",
-                "https://www.estrategiaconcursos.com.br/app/dashboard/cursos/*"
-            ],
-            "js": [
-                "scripts/buttons/panel.js",
-                "scripts/navigation-observer.js"
-            ],
-            "run_at": "document_idle"
-        }
-    ]
+  "manifest_version": 3,
+  "name": "Estratégia - Autodownloader",
+  "version": "1.1.0",
+  "description": "Download sequencial de materiais e vídeos dos cursos do Estratégia.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.estrategiaconcursos.com.br/*",
+    "https://cdn.estrategiaconcursos.com.br/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.estrategiaconcursos.com.br/app/dashboard/cursos/*/aulas*"
+      ],
+      "js": [
+        "scripts/xhr-observer.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://perfil.estrategia.com/*",
+        "https://www.estrategiaconcursos.com.br/app/dashboard/cursos/*/aulas*"
+      ],
+      "js": [
+        "scripts/buttons/download.js",
+        "scripts/buttons/panel.js",
+        "scripts/navigation-observer.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
 }
