@@ -5,7 +5,7 @@ Extensão Chrome Manifest V3 para baixar, de forma sequencial, os materiais dos 
 ## O que baixa
 
 - O PDF normal de cada aula (`pdf`).
-- Os vídeos em MP4 na maior resolução disponível (`720p`, `480p` ou `360p`, conforme os dados retornados pela API).
+- Os vídeos em MP4 na resolução disponível (`480p` ou `360p`, conforme os dados retornados pela API).
 - Não baixa `pdf_grifado`, `pdf_simplificado`, slides, mapas mentais ou áudios.
 
 ## Organização
